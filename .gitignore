@@ -1,0 +1,17 @@
+# Terraform local caches & state (DO NOT COMMIT)
+**/.terraform/**
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+*.tfvars.json
+.terragrunt-cache/
+
+# Keep lock file tracked for provider reproducibility
+!**/.terraform.lock.hcl
+
+# Editor/OS junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

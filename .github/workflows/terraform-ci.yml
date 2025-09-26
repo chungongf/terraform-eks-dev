@@ -1,0 +1,30 @@
+name: Terraform Hygiene
+
+on:
+  pull_request:
+    branches: [ main ]
+    paths: ["**/*.tf", ".github/workflows/terraform-ci.yml"]
+  push:
+    branches: [ main ]
+    paths: ["**/*.tf", ".github/workflows/terraform-ci.yml"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with: { terraform_version: 1.9.5 }
+      - name: Terraform fmt
+        run: terraform fmt -check -recursive
+      - name: Terraform validate (bootstrap)
+        working-directory: 0-backend-bootstrap
+        run: |
+          terraform init -backend=false
+          terraform validate
+      - name: Terraform validate (eks)
+        working-directory: 1-eks
+        run: |
+          terraform init -backend=false
+          terraform validate

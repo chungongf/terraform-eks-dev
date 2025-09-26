@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: app-team-foo
+  labels: { team: foo }
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: { name: dev-operator, namespace: app-team-foo }
+rules:
+  - apiGroups: ["", "apps", "batch", "networking.k8s.io"]
+    resources: ["pods","pods/log","deployments","replicasets","jobs","cronjobs","services","ingresses","configmaps","secrets"]
+    verbs: ["get","list","watch","create","update","patch","delete"]
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: { name: dev-operator-binding, namespace: app-team-foo }
+subjects:
+  - kind: Group
+    name: team-foo
+roleRef:
+  kind: Role
+  name: dev-operator
+  apiGroup: rbac.authorization.k8s.io
